@@ -579,12 +579,22 @@ except OSError:
 def test_booking_path_returns_snapshot_without_running_availability_early(context,monkeypatch):
     a,b,w,s,p = context
     c.config.availability=s
-    monkeypatch.setattr(c,'_execute_api_request',Mock(return_value=Mock(
-        json=Mock(return_value={'payload':{'profileBookings':[]}}))))
+    request = Mock(return_value=Mock(
+        json=Mock(return_value={'payload':{'profileBookings':[]}})))
+    monkeypatch.setattr(c,'_execute_api_request',request)
     process=Mock(return_value=True)
     monkeypatch.setattr(c,'process_availability_bookings',process)
     bookings = c.get_voyages(a,c.DiscountProfile('',None,False,False,False,False,False),c.ShipRegistry())
     assert bookings == []
+    call = request.call_args
+    assert call.args[:2] == (a, 'GET')
+    assert call.args[2].endswith('/v1/profileBookings/enriched/fake-account')
+    assert call.kwargs['params'] == {'brand': 'R', 'includeCheckin': 'true'}
+    assert call.kwargs['headers'] == {
+        'appkey': c.APPKEY_APP,
+        'accept': 'application/json',
+        'user-agent': c.USER_AGENT_APP,
+    }
     process.assert_not_called()
 
 

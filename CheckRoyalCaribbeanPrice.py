@@ -58,8 +58,10 @@ from urllib.parse import parse_qs, quote, urlencode, urlparse
 # Global Constants & Variables
 ##################################
 # Immutable configuration settings
-USER_AGENT_WEB = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:159.0) Gecko/20100101 Firefox/159.0'
+USER_AGENT_WEB = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Firefox/161.0'
 APPKEY_WEB = 'hyNNqIPHHzaLzVpcICPdAdbFV8yvTsAm'
+USER_AGENT_APP = 'royal/1.82.1 (com.rccl.royalcaribbean; build:2593; android 15) okhttp/4.12.1'
+APPKEY_APP = 'cdCNc04srNq4rBvKofw1aC50dsdSaPuc'
 
 # API timeout / retry behavior
 # Seconds before giving up on an API call so a stalled connection cannot hang the run
@@ -1951,8 +1953,19 @@ def get_voyages(
     # Get the current bookings from the servier
     brand_code = "R" if account_info.is_royal else "C"
     params = {'brand': brand_code, 'includeCheckin': 'true'}
+
+    # The web headers are currently rejected by Akamai for this endpoint, so use
+    # the official mobile application's identity for the profile-bookings call.
+    profile_headers = {
+        'appkey': APPKEY_APP,
+        'accept': 'application/json',
+        'user-agent': USER_AGENT_APP,
+    }
+
     url = f'https://aws-prd.api.rccl.com/v1/profileBookings/enriched/{account_id}'
-    response = _execute_api_request(account_info, "GET", url, params=params)
+    response = _execute_api_request(
+        account_info, "GET", url, params=params, headers=profile_headers
+    )
     if response is None:
         log(f"{YELLOW}Could not retrieve bookings after retries; skipping this account{RESET}")
         return
