@@ -1,11 +1,12 @@
 # Upstream baseline and contribution workflow
 
 - Upstream: https://github.com/jdeath/CheckRoyalCaribbeanPrice
-- Integrated upstream commit: `bbd1f9b837be0e0d75c21fd1bbe6d20b58dba4c7`.
-- Changes: revise GTY cabin-assignment documentation to note reports that
-  Royal patched the former backend-room-number inference in October 2026.
-- Previous common ancestor: `5465f826ca87479aa71816e5450ea287530ca40c`.
-- Latest published upstream release when integrated: `3.6.2`.
+- Integrated upstream commit: `7036b6e4632ba55fd6f3f251a276fa7ba695da61`.
+- Changes: release 3.6.3 switches the profile-bookings request to Royal's mobile
+  application headers to work around current Akamai bot detection, and upstream
+  main follows with header cleanup and updated web/mobile user agents.
+- Previous common ancestor: `bbd1f9b837be0e0d75c21fd1bbe6d20b58dba4c7`.
+- Latest published upstream release when integrated: `3.6.3`.
 - License: upstream MIT license retained in `LICENSE`.
 
 ## Ownership

@@ -181,8 +181,6 @@ BLUE = '\033[94m'        # Bright blue text, default background, normal weight
 #RED = '\033[91m'         # Bright red text, default background, normal weight
 #GREEN = '\033[92m'       # Bright green text, default background, normal weight
 #YELLOW = '\033[93m'      # Bright yellow text, default background, normal weight
-#YELLOW = '\033[93m'      # Bright yellow text, default background, normal weight
-#YELLOW = '\033[93m'      # Bright yellow text, default background, normal weight
 #BLUE = '\033[94m'        # Bright blue text, default background, normal weight
 
 # Supported by everything
@@ -1955,16 +1953,19 @@ def get_voyages(
     # Get the current bookings from the servier
     brand_code = "R" if account_info.is_royal else "C"
     params = {'brand': brand_code, 'includeCheckin': 'true'}
-    
-    # Patch To Use Mobile Override
-    headers = {
+
+    # The web headers are currently rejected by Akamai for this endpoint, so use
+    # the official mobile application's identity for the profile-bookings call.
+    profile_headers = {
         'appkey': APPKEY_APP,
         'accept': 'application/json',
         'user-agent': USER_AGENT_APP,
     }
-    
+
     url = f'https://aws-prd.api.rccl.com/v1/profileBookings/enriched/{account_id}'
-    response = _execute_api_request(account_info, "GET", url, params=params,headers=headers)
+    response = _execute_api_request(
+        account_info, "GET", url, params=params, headers=profile_headers
+    )
     if response is None:
         log(f"{YELLOW}Could not retrieve bookings after retries; skipping this account{RESET}")
         return
