@@ -1,11 +1,11 @@
 # Upstream baseline and contribution workflow
 
 - Upstream: https://github.com/jdeath/CheckRoyalCaribbeanPrice
-- Integrated upstream commit: `7036b6e4632ba55fd6f3f251a276fa7ba695da61`.
-- Changes: release 3.6.3 switches the profile-bookings request to Royal's mobile
-  application headers to work around current Akamai bot detection, and upstream
-  main follows with header cleanup and updated web/mobile user agents.
-- Previous common ancestor: `bbd1f9b837be0e0d75c21fd1bbe6d20b58dba4c7`.
+- Integrated upstream commit: `c85c6f369ad4f4f1fcd430c9773d26e28519a5da`.
+- Changes: extend the existing `reservationFriendlyNames` configuration into
+  Apprise price, upgrade, add-on and reservation-availability notifications,
+  including ship names and reservation labels in availability messages.
+- Previous common ancestor: `7036b6e4632ba55fd6f3f251a276fa7ba695da61`.
 - Latest published upstream release when integrated: `3.6.3`.
 - License: upstream MIT license retained in `LICENSE`.
 
