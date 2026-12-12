@@ -18,10 +18,10 @@
      ============================================================ */
   const APPKEY_WEB = 'hyNNqIPHHzaLzVpcICPdAdbFV8yvTsAm';
   const USER_AGENT = navigator.userAgent;
-  
+
   const APPKEY_APP = 'cdCNc04srNq4rBvKofw1aC50dsdSaPuc';
-  const USER_AGENT_APP = 'royal/1.82.1 (com.rccl.royalcaribbean; build:2593; android 15) okhttp/4.12.1'
-  
+  const USER_AGENT_APP = 'royal/1.82.1 (com.rccl.royalcaribbean; build:2593; android 15) okhttp/4.12.1';
+
   const API_BASE = 'https://aws-prd.api.rccl.com';
   const DATE_FMT_OPTIONS = { year: 'numeric', month: 'short', day: 'numeric' };
 
@@ -402,7 +402,14 @@
   async function getVoyages(accountId, accessToken, brandCode) {
     var data = await apiCall(
       API_BASE + '/v1/profileBookings/enriched/' + accountId + '?brand=' + brandCode + '&includeCheckin=true',
-	  { headers: { 'Access-Token': accessToken, 'AppKey': APPKEY_APP, 'user-agent':USER_AGENT_APP,'account-id': accountId } }
+      {
+        headers: {
+          'Access-Token': accessToken,
+          'AppKey': APPKEY_APP,
+          'user-agent': USER_AGENT_APP,
+          'account-id': accountId,
+        },
+      }
     );
     return data.payload ? data.payload.profileBookings : [];
   }
