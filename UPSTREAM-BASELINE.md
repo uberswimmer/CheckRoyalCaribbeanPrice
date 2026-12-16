@@ -1,10 +1,10 @@
 # Upstream baseline and contribution workflow
 
 - Upstream: https://github.com/jdeath/CheckRoyalCaribbeanPrice
-- Integrated upstream commit: `05eda34f61aadc794f63f02056d2fc771d7afbe2`.
-- Changes: update the browser userscript voyage lookup to use Royal's mobile app
-  identity so the authenticated booking request avoids the current bot check.
-- Previous common ancestor: `c85c6f369ad4f4f1fcd430c9773d26e28519a5da`.
+- Integrated upstream commit: `8786c5f5b02690efd75c90b77dd4b016eb676526`.
+- Changes: update the phone audit's profile-bookings request to use Royal's
+  mobile app identity so it avoids the current bot check.
+- Previous common ancestor: `05eda34f61aadc794f63f02056d2fc771d7afbe2`.
 - Latest published upstream release when integrated: `3.6.3`.
 - License: upstream MIT license retained in `LICENSE`.
 

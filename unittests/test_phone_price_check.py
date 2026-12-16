@@ -7,6 +7,8 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 from PhonePriceCheck import (
+    APPKEY_APP,
+    USER_AGENT_APP,
     AuditItem,
     AuthSession,
     _execute_api_request,
@@ -14,6 +16,7 @@ from PhonePriceCheck import (
     get_ship_dictionary,
     login,
     process_orders,
+    run_audit,
 )
 
 
@@ -170,6 +173,31 @@ def test_order_history_path_follows_brand():
     )
     called_url = auth.session.request.call_args.kwargs.get("url") or auth.session.request.call_args[1].get("url")
     assert "/en/celebrity/web/commerce-api/calendar/v1/EG/orderHistory" in called_url
+
+
+def test_profile_bookings_use_mobile_app_identity():
+    """The profile-bookings endpoint rejects the browser identity used by
+    other phone-tool calls, so only this request must use the app headers."""
+    auth = AuthSession(
+        access_token="tok",
+        account_id="acct",
+        session=MagicMock(),
+    )
+
+    with (
+        patch("PhonePriceCheck.get_ship_dictionary", return_value={}),
+        patch(
+            "PhonePriceCheck._execute_api_request",
+            return_value={"profileBookings": []},
+        ) as mock_request,
+    ):
+        run_audit(auth, "royalcaribbean", "")
+
+    headers = mock_request.call_args.kwargs["headers"]
+    assert headers["AppKey"] == APPKEY_APP
+    assert headers["User-Agent"] == USER_AGENT_APP
+    assert headers["Access-Token"] == "tok"
+    assert headers["vds-id"] == "acct"
 
 
 # =============================================================================
