@@ -42,7 +42,8 @@ This will run the standard python code. It does not support apprise notification
    -    Edit this file with your username/password and any other settings besides `apprise:` (code will crash if you have `apprise` in your config)
    -    Click Save. You can also probably move your normal config.yaml via iTunes if you wish.
    -    Here is tricky part, the above step saved config.yaml as config.py
-   -    Open iPhone Files App. Navigate to "On My Iphone/Python CodePad". Delete config.yaml. Click config.py and rename to config.yaml. Confirm you want to change name to .yaml
+   -    Open iPhone Files App. Navigate to "On My iPhone/Python CodePad". Delete config.yaml. Click config.py and rename to config.yaml. Confirm you want to change name to .yaml
+   -    If you updated the iOS Python app to Python 1.15.0 or above, you need to create a "Documents" folder under "On My iPhone/Python CodePad", and put the config.yaml in there. Thanks @qwerty3719 . You can create the directory, copy/paste all from the iPhone Files app
    -    Go back to Python App, Open CheckRoyalCaribbeanPrice.py, and run
    -    You can use the file app to open output.txt if you want to review what happened.
    -    The config file never needs to be touched again.
