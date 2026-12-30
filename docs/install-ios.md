@@ -37,14 +37,14 @@ This will run the standard python code. It does not support apprise notification
    -    Tap "Load from File"
    -    Select the CheckRoyalCaribbeanPrice.py file you downloaded
    -    To run: tap the arrow icon at top right of screen (between a bug icon and a `...` icon)
-   -    Type `y` to download the baseline config, it will to "On My Iphone/Python CodePad"
-   -    Click blue hamburger icon, "Load From File" and navigate to "On My Iphone/Python CodePad" and config.yaml
+   -    Type `y` to download the baseline config to "On My iPhone/Python CodePad"
+   -    Tap the blue hamburger icon, choose "Load From File", and open `config.yaml` in "On My iPhone/Python CodePad"
    -    Edit this file with your username/password and any other settings besides `apprise:` (code will crash if you have `apprise` in your config)
    -    Click Save. You can also probably move your normal config.yaml via iTunes if you wish.
    -    Here is tricky part, the above step saved config.yaml as config.py
-   -    Open iPhone Files App. Navigate to "On My Iphone/Python CodePad". Delete config.yaml. Click config.py and rename to config.yaml. Confirm you want to change name to .yaml
+   -    Open the iPhone Files app and navigate to "On My iPhone/Python CodePad". Delete the original `config.yaml`, rename the edited `config.py` to `config.yaml`, and confirm the extension change.
+   -    If you use Python CodePad app version 1.15.0 or later, create a "Documents" folder inside "On My iPhone/Python CodePad" and move the renamed `config.yaml` into it. Thanks to @qwerty3719 for this tip.
    -    Go back to Python App, Open CheckRoyalCaribbeanPrice.py, and run
    -    You can use the file app to open output.txt if you want to review what happened.
    -    The config file never needs to be touched again.
 6. Look for any price drops in the output
-   
