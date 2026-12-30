@@ -1,10 +1,10 @@
 # Upstream baseline and contribution workflow
 
 - Upstream: https://github.com/jdeath/CheckRoyalCaribbeanPrice
-- Integrated upstream commit: `8786c5f5b02690efd75c90b77dd4b016eb676526`.
-- Changes: update the phone audit's profile-bookings request to use Royal's
-  mobile app identity so it avoids the current bot check.
-- Previous common ancestor: `05eda34f61aadc794f63f02056d2fc771d7afbe2`.
+- Integrated upstream commit: `4869a09d5f19b273a48afb81bab11afa71ccdd12`.
+- Changes: document where Python CodePad 1.15.0 and later expects the iOS
+  configuration file. No runtime, Docker, or notification-state changes.
+- Previous common ancestor: `8786c5f5b02690efd75c90b77dd4b016eb676526`.
 - Latest published upstream release when integrated: `3.6.3`.
 - License: upstream MIT license retained in `LICENSE`.
 
